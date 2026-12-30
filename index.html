@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超能力訓練｜教練原話與教材 Data 總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-warm: #F4EFE6;
+    --ink: #162238;
+    --ink-soft: #4A5568;
+    --accent: #C8522E;
+    --accent-soft: #FCECE6;
+    --gold: #B6831E;
+    --gold-soft: #FBF4E2;
+    --teal: #1D6F63;
+    --teal-soft: #E6F4F1;
+    --border: #E5DDD0;
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(22, 34, 56, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 0; flex-wrap: wrap;
+  }
+  .brand { font-weight: 900; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+  .nav a { color: var(--ink-soft); text-decoration: none; transition: color .2s; }
+  .nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    padding: 52px 0 36px;
+    background: radial-gradient(circle at 85% 15%, rgba(200,82,46,0.10), transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(182,131,30,0.10), transparent 45%);
+  }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .badge-done { background: var(--teal-soft); color: var(--teal); }
+  .badge-next { background: var(--accent-soft); color: var(--accent); }
+  .badge-date { background: var(--surface-warm); color: var(--ink-soft); }
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 4.5vw, 44px);
+    line-height: 1.25; font-weight: 900; letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  h1 span { color: var(--accent); }
+  .hero-lead {
+    font-size: 16px; color: var(--ink-soft); max-width: 780px; margin-bottom: 28px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .kpi-num { font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+  .kpi-label { font-size: 14px; font-weight: 700; margin-top: 6px; color: var(--ink); }
+  .kpi-sub { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* Sections */
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  .sec-kicker {
+    font-size: 12px; font-weight: 900; letter-spacing: 0.08em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 8px;
+  }
+  .sec-desc { color: var(--ink-soft); font-size: 15px; margin-bottom: 24px; max-width: 760px; }
+
+  /* 7-Episode Grid */
+  .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .ep-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ep-num { font-weight: 900; font-size: 13px; color: var(--ink-soft); }
+  .tag-invite { background: var(--gold-soft); color: var(--gold); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .tag-follow { background: var(--teal-soft); color: var(--teal); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .tag-both { background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .ep-title { font-size: 17px; font-weight: 900; color: var(--ink); }
+  .ep-quote {
+    background: var(--surface-warm); border-left: 4px solid var(--accent);
+    padding: 10px 12px; border-radius: 0 10px 10px 0;
+    font-size: 14px; font-weight: 500; color: var(--ink);
+  }
+  .ep-meta { font-size: 13px; color: var(--ink-soft); }
+  .ep-meta strong { color: var(--ink); }
+
+  /* Timeline (Huifang SOP) */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; position: relative;
+  }
+  .step-badge {
+    display: inline-block; background: var(--ink); color: #fff;
+    font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .step-card h3 { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: var(--ink-soft); }
+
+  /* 3-Min Call Bar */
+  .call-box {
+    background: var(--ink); color: #fff; border-radius: var(--radius);
+    padding: 24px; margin-top: 16px;
+  }
+  .call-box h3 { font-size: 18px; font-weight: 900; margin-bottom: 14px; color: #F7D488; }
+  .call-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .call-seg {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px; padding: 14px;
+  }
+  .call-time { font-size: 12px; font-weight: 900; color: #F7D488; margin-bottom: 4px; }
+  .call-head { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .call-line { font-size: 13px; color: rgba(255,255,255,0.86); }
+
+  /* Two Column Compare */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .cmp-card { border-radius: var(--radius); padding: 22px; border: 1px solid var(--border); }
+  .cmp-bad { background: #FFF5F2; border-color: #F3CFC4; }
+  .cmp-good { background: #F0FAF7; border-color: #BCE3DA; }
+  .cmp-card h3 { font-size: 17px; font-weight: 900; margin-bottom: 10px; }
+  .cmp-bad h3 { color: #B83B1D; }
+  .cmp-good h3 { color: var(--teal); }
+  .cmp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+
+  /* Three Needs */
+  .needs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .need-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px;
+  }
+  .need-tag { font-size: 12px; font-weight: 900; color: var(--gold); margin-bottom: 4px; }
+  .need-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .need-card p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* Quote Wall */
+  .q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px;
+  }
+  .q-text { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .q-src { font-size: 12px; color: var(--ink-soft); }
+
+  /* Links & Portals */
+  .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px; }
+  .portal {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; transition: transform .15s, border-color .15s;
+  }
+  .portal:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .portal-title { font-size: 16px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+  .portal-url { font-size: 12px; color: var(--accent); word-break: break-all; margin-bottom: 6px; }
+  .portal-desc { font-size: 13px; color: var(--ink-soft); }
+
+  /* Video Table */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 580px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-warm); font-weight: 900; font-size: 12.5px; color: var(--ink); }
+  td a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Status Board */
+  .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .status-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px;
+  }
+  .st-pill { display: inline-block; font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .st-ok { background: var(--teal-soft); color: var(--teal); }
+  .st-go { background: var(--gold-soft); color: var(--gold); }
+  .status-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+  .status-card p { font-size: 13.5px; color: var(--ink-soft); }
+
+  footer {
+    padding: 30px 0 48px; text-align: center;
+    font-size: 13px; color: var(--ink-soft); border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .kpi-grid, .timeline, .call-grid { grid-template-columns: repeat(2, 1fr); }
+    .needs-grid, .status-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 0 24px; }
+    .kpi-grid, .timeline, .call-grid, .compare, .q-grid, .portal-grid { grid-template-columns: 1fr; }
+    .ep-grid { grid-template-columns: 1fr; }
+    .nav { gap: 10px; font-size: 12px; }
+    section { padding: 32px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>超能力訓練・Data 總覽</div>
+    <nav class="nav">
+      <a href="#seven">7 支短影音對照</a>
+      <a href="#huifang">回訪 SOP</a>
+      <a href="#invite">邀約超能力</a>
+      <a href="#sources">影片與教材</a>
+      <a href="#sync">跨機交棒</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge badge-done">✓ Mac 安提資料盤點完成</span>
+      <span class="badge badge-done">✓ 已寄信交棒 MUSE 海餅乾</span>
+      <span class="badge badge-date">2026-12-30 專案啟動包</span>
+    </div>
+    <h1>開啟你的<span>超能力訓練</span><br>來賓回訪 × 邀約超能力 Data 總覽</h1>
+    <p class="hero-lead">
+      已將教練主頻道 YouTube 核心影片、本機「大樹大腦」超過 20 萬字原音逐字稿（含 423 電話回訪訓練完整版與 0226 回訪課時間碼），以及 11 月 20 日整理的 4 套互動教材全部整併為 7.5 萬字雙資料庫，並已寄交海餅乾（muse-seabiscuit）直接開工製作 7 支分鏡腳本與對練 App。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-num">18 支</div>
+        <div class="kpi-label">主頻道核心 YouTube 影片</div>
+        <div class="kpi-sub">10 支公開＋8 支播放清單不公開長片</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">7.5 萬字</div>
+        <div class="kpi-label">精煉雙資料庫交海餅乾</div>
+        <div class="kpi-sub">萃取自 20 萬+ 字原音逐字稿含時間碼</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">4 套</div>
+        <div class="kpi-label">既有 1120 / 1013 互動教材</div>
+        <div class="kpi-sub">含 20 抗拒點、模擬通話、App 架構</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">54 組</div>
+        <div class="kpi-label">原話黃金提問＋話術金句</div>
+        <div class="kpi-sub">22 題回訪必問＋32 句邀約拆招</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seven">
+  <div class="wrap">
+    <div class="sec-kicker">01 · 7-Video Mapping</div>
+    <h2>7 支短影音 × 教練王牌原話對照建議</h2>
+    <p class="sec-desc">對應海餅乾負責的 7 種行銷劇情結構，讓每一支影片都緊扣「來賓回訪」與「邀約超能力」兩堂課，用教練最具畫面感的原話比喻直擊觀眾痛點。</p>
+    <div class="ep-grid">
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 01</span><span class="tag-invite">邀約超能力</span></div>
+        <div class="ep-title">還沒開口，就先替對方算好命？</div>
+        <div class="ep-quote">「對方明明連一個字都還沒說，你已經替他在腦袋裡拒絕了自己八百次！」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>算命仙陷阱（倒果為因）＋開小店逃避業務，卻逃不掉客戶自然流失。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 02</span><span class="tag-invite">邀約超能力</span></div>
+        <div class="ep-title">你的來電，是罰單還是 50 萬支票？</div>
+        <div class="ep-quote">「十通有七通都在拜託捧場，他看到你來電就想掛；你每次送商機，他接起來開心到跳起來！」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>好消息 vs 壞消息電話、不要最大哲學（從推銷員升級為資源樞紐）。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 03</span><span class="tag-invite">邀約超能力</span></div>
+        <div class="ep-title">被拒絕不是因為你的行業，是因為你開口</div>
+        <div class="ep-quote">「全壘打王，同時也得是三振王。你能承諾多少次拒絕，就會有多少次成交。」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>賣玉蘭花阿姨＋賣 iPhone 17「拜託拒絕我」爆笑劇＋頂級牛排推給素食者。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 04</span><span class="tag-invite">邀約超能力</span></div>
+        <div class="ep-title">被「太忙、太早」打槍？是你順序撥錯了</div>
+        <div class="ep-quote">「不要一開口講早上 6:30！大客戶約你清晨 4:30 打高爾夫談合約，你去不去？」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>玻璃鞋三條件（先查好對方條件）＋電話號碼不能撥錯順序 6 步驟。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 05</span><span class="tag-follow">來賓回訪</span></div>
+        <div class="ep-title">燒開水到 90 度關火：為何客人總石沉大海？</div>
+        <div class="ep-quote">「浴缸底下有個洞一直在漏水，你差的不是開發，是 48 小時內那通回訪電話！」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>燒開水 90 度沒燒開、破洞浴缸、早餐店清晨 4 點早把料備好了。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 06</span><span class="tag-follow">來賓回訪</span></div>
+        <div class="ep-title">破解「我再看看」：前 10 秒＋靈魂提問</div>
+        <div class="ep-quote">「不要問『還有什麼考量』這種軟趴趴的話，要真誠好奇地問：什麼原因讓你沒提交申請？」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>電話干擾爆笑快剪（求婚／打小孩／上大號）＋先約時間把干擾變約定。</div>
+      </div>
+      <div class="ep-card">
+        <div class="ep-top"><span class="ep-num">EP 07</span><span class="tag-both">雙課合體・成交超能力</span></div>
+        <div class="ep-title">不靠天選業務，工讀生照 SOP 也能高轉換</div>
+        <div class="ep-quote">「就像麥當勞，你不用是大廚，只要照系統做，一樣炸出最好吃的薯條！」</div>
+        <div class="ep-meta"><strong>核心比喻：</strong>麥當勞工讀生系統力＋100 通電話回訪＝多 100 位外部潛在轉介紹人。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="huifang">
+  <div class="wrap">
+    <div class="sec-kicker">02 · Guest Follow-Up SOP</div>
+    <h2>《來賓回訪》48 小時黃金 SOP 全流程</h2>
+    <p class="sec-desc">核心定位：回訪不是為了逼單或推銷，而是「以真誠好奇釐清真相、補齊資訊落差」，並把決定權大氣交還給對方。</p>
+
+    <div class="timeline">
+      <div class="step-card">
+        <span class="step-badge">STEP 0</span>
+        <h3>改口正名・先除戒心</h3>
+        <p>絕不叫「締結組」，一律改叫「來賓諮詢組」；會前協助聚焦單一專業，未入會前絕不先給引薦。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-badge">STEP 1</span>
+        <h3>會後 10 分鐘分流</h3>
+        <p>現場人多顧面子不會講真話，切忌逼單。盯緊問卷第 7 題（認同引薦）與第 8 題（未勾加入）。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-badge">STEP 2</span>
+        <h3>當場簽下「心理契約」</h3>
+        <p>離場前縮圈約好 48 小時內確切幾點打 3 分鐘電話，把「突襲干擾」變成「專業約定」。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-badge">STEP 3</span>
+        <h3>拆招與大氣收尾</h3>
+        <p>傾聽真正卡點、補齊誤解（早起／出差／社團／傳直銷／預算）；適合就約訪談，不合適大方祝福。</p>
+      </div>
+    </div>
+
+    <div class="call-box">
+      <h3>48 小時回訪電話・3 分鐘黃金節奏軌道</h3>
+      <div class="call-grid">
+        <div class="call-seg">
+          <div class="call-time">0:00 – 0:10</div>
+          <div class="call-head">前 10 秒防胡思亂想</div>
+          <div class="call-line">立刻說清「我是誰＋為何打＋只需 3 分鐘＋現在方便嗎？」對方在忙馬上停損不硬講。</div>
+        </div>
+        <div class="call-seg">
+          <div class="call-time">0:10 – 1:00</div>
+          <div class="call-head">核對問卷・有備而來</div>
+          <div class="call-line">唸出對方親筆寫的專業、理想合作對象與認同項目，建立系統感並連續讓對方點頭說「是」。</div>
+        </div>
+        <div class="call-seg">
+          <div class="call-time">1:00 – 2:00</div>
+          <div class="call-head">靈魂提問・直探真相</div>
+          <div class="call-line">「既然認同能帶來事業養分，我很好奇：是什麼原因讓您昨天沒提交申請？」（說再考慮必追問「考慮哪一點？」）</div>
+        </div>
+        <div class="call-seg">
+          <div class="call-time">2:00 – 3:00</div>
+          <div class="call-head">補資訊落差・約下一步</div>
+          <div class="call-line">不抬槓、不勉強，用事實解開誤會；有意願二選一約訪談，不合適留善意連結（多一位外部轉介紹人）。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="invite">
+  <div class="wrap">
+    <div class="sec-kicker">03 · Invitation Superpower</div>
+    <h2>《邀約超能力》底層思維與 6 步系統化流程</h2>
+    <p class="sec-desc">邀約不是求別人幫忙，而是把創業者最缺的三樣剛需送到他面前——只要順序沒撥錯，開口就是你的免費超能力。</p>
+
+    <div class="needs-grid">
+      <div class="need-card">
+        <div class="need-tag">剛需 01</div>
+        <h3>源源不絕的客戶</h3>
+        <p>顧客永遠不會買他不知道的產品；每週一次讓幾十位在地老闆聽見你的專業，比燒廣告更聚焦。</p>
+      </div>
+      <div class="need-card">
+        <div class="need-tag">剛需 02</div>
+        <h3>跨界協作的人才</h3>
+        <p>一個人產能終有天花板；跨產業夥伴就是不用你發薪水的外部智囊與業務副總軍團。</p>
+      </div>
+      <div class="need-card">
+        <div class="need-tag">剛需 03</div>
+        <h3>賞識資源的伯樂</h3>
+        <p>如同修車技師因極致誠信獲老客戶主動出資拓廠，頂級貴人只誕生於長期互信的優質環境。</p>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="cmp-card cmp-bad">
+        <h3>✕ 壞消息電話（索取者思維）</h3>
+        <ul class="cmp-list">
+          <li>• 「我這個月業績還差一點，拜託捧場一下。」</li>
+          <li>• 「我們公司推出新方案，佔用你半小時介紹。」</li>
+          <li>• 一開口就講「禮拜二早上 6:30 有空嗎？」（順序撥錯！）</li>
+          <li>• 還沒打就先當算命仙，幫對方想好 10 個拒絕理由。</li>
+        </ul>
+      </div>
+      <div class="cmp-card cmp-good">
+        <h3>✓ 好消息電話（資源樞紐思維）</h3>
+        <ul class="cmp-list">
+          <li>• 「我沒要賣東西，也沒要你加入，就是想多幫你曝光、介紹老闆！」</li>
+          <li>• 「有位 2,000 坪廠房的老闆指名找你的專業，我第一個想到你。」</li>
+          <li>• <strong>玻璃鞋三條件</strong>：先查好對方條件，讓對方感覺萬中選一。</li>
+          <li>• <strong>6 步順序</strong>：問剛需 → 說規模 → 敲星期幾 → 7 點看一次 → 儀式感 → 會前確認再升級 6:30！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-text">「人際關係最高指導原則叫『花時間』——你不讓客戶把時間花在你身上，他就花在別人身上。」</div>
+        <div class="q-src">出處：《來賓是生意的活水泉源(1)》00:04:34</div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">「我沒有要你加入，也沒有要賣你東西，所以我最大——帶他進遊樂園門口就好，玩什麼是他自己的事。」</div>
+        <div class="q-src">出處：《0430 大樹在 RT 團隊分享邀請來賓》</div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">「在社團裡是不好做生意的，但在商務平台你不做生意才奇怪！賺到錢再回饋社團做公益。」</div>
+        <div class="q-src">出處：《423 電話回訪訓練》＆ 1120 教材八大拆招</div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">「失約來賓別責怪：把印好的專屬名牌與桌牌拍照傳給他，說大家都在問你怎麼沒來——超出預期的用心最能化解尷尬。」</div>
+        <div class="q-src">出處：《0430 分享》＆ `superpower-1120` 教材</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-kicker">04 · Verified Assets</div>
+    <h2>教練 4 套既有互動教材 ＋ 公開核心 YouTube 影片</h2>
+    <p class="sec-desc">以下 4 套線上互動頁皆已完整拆解並交給海餅乾（特別是 `invite-superpower` 已含對練 App 四模組規格與 JSON Schema）；另有 8 支不公開長片與完整 423 電話回訪逐字稿已安全存入團隊私人倉庫。</p>
+
+    <div class="portal-grid">
+      <a class="portal" href="https://event.bymyway.com/curated/superpower-1120/" target="_blank" rel="noopener">
+        <div class="portal-title">邀約是一種超能力（1120 四小時實戰互動頁）↗</div>
+        <div class="portal-url">https://event.bymyway.com/curated/superpower-1120/</div>
+        <div class="portal-desc">含 20 個拒絕理由審判庭、算命機、好壞消息天平、6 大回訪異議、48 小時通話模擬、12 把導師點評尺、14 集 Podcast。</div>
+      </a>
+      <a class="portal" href="https://event.bymyway.com/curated/invite-superpower/" target="_blank" rel="noopener">
+        <div class="portal-title">邀約超能力｜將推銷轉化為連結（全方位教材）↗</div>
+        <div class="portal-url">https://event.bymyway.com/curated/invite-superpower/</div>
+        <div class="portal-desc">含原汁語錄、八大抗拒點降維拆招、120 分鐘簡報腳本、四大互動演練場與對練 App JSON Schema。</div>
+      </a>
+      <a class="portal" href="https://event.bymyway.com/curated/bni-gusest/" target="_blank" rel="noopener">
+        <div class="portal-title">你的假設對了嗎？（來賓接待工作坊互動教材）↗</div>
+        <div class="portal-url">https://event.bymyway.com/curated/bni-gusest/</div>
+        <div class="portal-desc">含 7 大錯誤假設翻卡、業務／經理／董事長三高度、三層提問法、分支對話情境模擬器。</div>
+      </a>
+      <a class="portal" href="https://event.bymyway.com/curated/bni-feedback/" target="_blank" rel="noopener">
+        <div class="portal-title">BNI 分會・來賓回饋分享表（手機互動版）↗</div>
+        <div class="portal-url">https://event.bymyway.com/curated/bni-feedback/</div>
+        <div class="portal-desc">含從 A 點到 B 點導航題、黃金第 7/8 題指標與未加入考量選項清單，直接銜接 48 小時回訪。</div>
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>公開 YouTube 影片標題（吳大樹主頻道）</th>
+            <th>片長</th>
+            <th>發布日</th>
+            <th>文字與字幕狀況</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><a href="https://www.youtube.com/watch?v=44tWMLV2GD8" target="_blank" rel="noopener">416神奇的邀約大樹教練字幕版</a></td><td>26:32</td><td>2025-11-17</td><td>完整字幕稿 20,687 字已入庫</td></tr>
+          <tr><td>2</td><td><a href="https://www.youtube.com/watch?v=PtsCWMh7eMI" target="_blank" rel="noopener">擁抱拒絕-您最棒的超能力</a></td><td>07:06</td><td>2025-11-26</td><td>Whisper 時間碼＋大樹大腦完整稿</td></tr>
+          <tr><td>3</td><td><a href="https://www.youtube.com/watch?v=qNETnOWqgo4" target="_blank" rel="noopener">你天生就有的一項超能力</a></td><td>06:52</td><td>2025-11-26</td><td>Whisper 時間碼逐字稿已入庫</td></tr>
+          <tr><td>4</td><td><a href="https://www.youtube.com/watch?v=mQDIp8ckhv0" target="_blank" rel="noopener">想太多不如直接問</a></td><td>05:53</td><td>2025-11-26</td><td>Whisper 時間碼（直擊回訪軟性拒絕）</td></tr>
+          <tr><td>5</td><td><a href="https://www.youtube.com/watch?v=RmHPsqObXkA" target="_blank" rel="noopener">神奇的邀約技巧</a></td><td>07:56</td><td>2025-11-19</td><td>大樹大腦完整原音稿 4,644 字</td></tr>
+          <tr><td>6</td><td><a href="https://www.youtube.com/watch?v=P6MxTNKbZv0" target="_blank" rel="noopener">決勝20秒銷售術：連結大師課</a></td><td>07:19</td><td>2025-11-19</td><td>已收錄連結與片長索引</td></tr>
+          <tr><td>7</td><td><a href="https://www.youtube.com/watch?v=YYYtlAGgwwc" target="_blank" rel="noopener">打破對銷售的迷思</a></td><td>15:36</td><td>2025-11-21</td><td>YouTube 現成繁中字幕含時間碼</td></tr>
+          <tr><td>8</td><td><a href="https://www.youtube.com/watch?v=UZkqxcNsFcE" target="_blank" rel="noopener">重新定義銷售</a></td><td>12:53</td><td>2025-11-21</td><td>已收錄連結與片長索引</td></tr>
+          <tr><td>9</td><td><a href="https://www.youtube.com/watch?v=_1ew6JgMtjo" target="_blank" rel="noopener">禮物諮詢的核心邏輯</a></td><td>07:02</td><td>2025-11-19</td><td>Whisper 時間碼逐字稿已收錄</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      ※ 另已撈出 <strong>8 支不公開長片</strong>（含《用系統激發邀約潛力 37:46》《BNI如何邀請來賓 33:17》《來賓邀約心法 30:32》《來賓是生意的活水泉源 1–3》《邀約來賓重要觀念》《邀請來賓的心態很重要》）與 <strong>423 電話回訪訓練完整原音稿</strong>，因屬內部不公開教材，連結與全文皆已存於私人倉庫供海餅乾取用，不放公開頁。
+    </p>
+  </div>
+</section>
+
+<section id="sync">
+  <div class="wrap">
+    <div class="sec-kicker">05 · Cross-Agent Handoff</div>
+    <h2>跨機協作進度板（零搬運自動交棒）</h2>
+    <p class="sec-desc">所有資料皆已寫入團隊共用私人倉庫並寄信讀回驗收，不需教練傳話。</p>
+    <div class="status-grid">
+      <div class="status-card">
+        <span class="st-pill st-ok">✓ 已送達並讀回確認</span>
+        <h3>海餅乾（muse-seabiscuit）</h3>
+        <p>已寄出完整對焦回覆信與 2 份共 7.5 萬字原話資料庫，涵蓋 7 支短影音對焦建議與對練 App 既有規格，可直接開寫分鏡腳本。</p>
+      </div>
+      <div class="status-card">
+        <span class="st-pill st-go">⟳ 跨機自動補件中</span>
+        <h3>宏碁／聯想安提（YouTube API）</h3>
+        <p>423 電話回訪文字已 100% 齊全；另已自動發信請裝有永久官方 YouTube API v3 的宏碁與聯想安提，補撈主頻道其餘不公開「回訪」影片連結直寄海餅乾。</p>
+      </div>
+      <div class="status-card">
+        <span class="st-pill st-ok">✓ 本機信箱已清零</span>
+        <h3>Mac 安提（mac-antigravity）</h3>
+        <p>本場收件匣 2 封來信（海餅乾任務信＋Mac 軍師「你們搞定」新規告知信）皆已處理完成並歸檔至 outbox。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    超能力訓練專案 Data 總覽｜資料整理：Mac 安提（mac-antigravity）｜製作與腳本：MUSE 海餅乾（muse-seabiscuit）｜2026-12-30
+  </div>
+</footer>
+
+</body>
+</html>
