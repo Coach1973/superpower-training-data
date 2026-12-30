@@ -25,16 +25,17 @@
     --shadow: 0 8px 28px rgba(22, 34, 56, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
   body {
     font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    max-width: 100%;
     overflow-x: hidden;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 20px; }
 
   /* Top Bar */
   .topbar {
@@ -69,9 +70,10 @@
   .badge-date { background: var(--surface-warm); color: var(--ink-soft); }
   h1 {
     font-family: 'Noto Serif TC', serif;
-    font-size: clamp(28px, 4.5vw, 44px);
-    line-height: 1.25; font-weight: 900; letter-spacing: -0.01em;
+    font-size: clamp(24px, 4.2vw, 44px);
+    line-height: 1.28; font-weight: 900; letter-spacing: -0.01em;
     margin-bottom: 14px;
+    overflow-wrap: break-word;
   }
   h1 span { color: var(--accent); }
   .hero-lead {
@@ -193,8 +195,8 @@
   .portal-desc { font-size: 13px; color: var(--ink-soft); }
 
   /* Video Table */
-  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 580px; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
   th { background: var(--surface-warm); font-weight: 900; font-size: 12.5px; color: var(--ink); }
   td a { color: var(--accent); font-weight: 700; text-decoration: none; }
@@ -224,11 +226,15 @@
     .needs-grid, .status-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .hero { padding: 32px 0 24px; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 28px 0 22px; }
     .kpi-grid, .timeline, .call-grid, .compare, .q-grid, .portal-grid { grid-template-columns: 1fr; }
     .ep-grid { grid-template-columns: 1fr; }
     .nav { gap: 10px; font-size: 12px; }
-    section { padding: 32px 0; }
+    section { padding: 28px 0; }
+    table { font-size: 12px; }
+    th, td { padding: 8px 8px; }
+    th:nth-child(4), td:nth-child(4) { display: none; }
   }
 </style>
 </head>
@@ -256,7 +262,7 @@
     </div>
     <h1>開啟你的<span>超能力訓練</span><br>來賓回訪 × 邀約超能力 Data 總覽</h1>
     <p class="hero-lead">
-      已將教練主頻道 YouTube 核心影片、本機「大樹大腦」超過 20 萬字原音逐字稿（含 423 電話回訪訓練完整版與 0226 回訪課時間碼），以及 11 月 20 日整理的 4 套互動教材全部整併為 7.5 萬字雙資料庫，並已寄交海餅乾（muse-seabiscuit）直接開工製作 7 支分鏡腳本與對練 App。
+      已將教練主頻道 YouTube 核心影片、本機「大樹大腦」超過 20 萬字原音逐字稿（含 423 電話回訪訓練完整版、0226 回訪課時間碼與 37 分鐘《用系統激發邀約潛力》逐字稿），以及 11 月 20 日整理的 4 套互動教材全部整併為 3 份精煉資料庫，並已寄交海餅乾（muse-seabiscuit）直接開工製作 7 支分鏡腳本與對練 App。
     </p>
     <div class="kpi-grid">
       <div class="kpi">
@@ -265,8 +271,8 @@
         <div class="kpi-sub">10 支公開＋8 支播放清單不公開長片</div>
       </div>
       <div class="kpi">
-        <div class="kpi-num">7.5 萬字</div>
-        <div class="kpi-label">精煉雙資料庫交海餅乾</div>
+        <div class="kpi-num">3 份資料庫</div>
+        <div class="kpi-label">超過 8.5 萬字精煉原話</div>
         <div class="kpi-sub">萃取自 20 萬+ 字原音逐字稿含時間碼</div>
       </div>
       <div class="kpi">
@@ -452,7 +458,7 @@
       </div>
       <div class="q-card">
         <div class="q-text">「失約來賓別責怪：把印好的專屬名牌與桌牌拍照傳給他，說大家都在問你怎麼沒來——超出預期的用心最能化解尷尬。」</div>
-        <div class="q-src">出處：《0430 分享》＆ `superpower-1120` 教材</div>
+        <div class="q-src">出處：《0430 分享》＆《superpower-1120》教材</div>
       </div>
     </div>
   </div>
@@ -462,7 +468,7 @@
   <div class="wrap">
     <div class="sec-kicker">04 · Verified Assets</div>
     <h2>教練 4 套既有互動教材 ＋ 公開核心 YouTube 影片</h2>
-    <p class="sec-desc">以下 4 套線上互動頁皆已完整拆解並交給海餅乾（特別是 `invite-superpower` 已含對練 App 四模組規格與 JSON Schema）；另有 8 支不公開長片與完整 423 電話回訪逐字稿已安全存入團隊私人倉庫。</p>
+    <p class="sec-desc">以下 4 套線上互動頁皆已完整拆解並交給海餅乾（特別是《invite-superpower》已含對練 App 四模組規格與 JSON Schema）；另有 8 支不公開長片與完整 423 電話回訪逐字稿已安全存入團隊私人倉庫。</p>
 
     <div class="portal-grid">
       <a class="portal" href="https://event.bymyway.com/curated/superpower-1120/" target="_blank" rel="noopener">
@@ -526,7 +532,7 @@
       <div class="status-card">
         <span class="st-pill st-ok">✓ 已送達並讀回確認</span>
         <h3>海餅乾（muse-seabiscuit）</h3>
-        <p>已寄出完整對焦回覆信與 2 份共 7.5 萬字原話資料庫，涵蓋 7 支短影音對焦建議與對練 App 既有規格，可直接開寫分鏡腳本。</p>
+        <p>已寄出完整對焦回覆信、1120 差異對照補件與 3 份共 8.5 萬字原話資料庫（含《用系統激發邀約潛力》37 分鐘逐字稿），可直接開寫 7 支分鏡腳本。</p>
       </div>
       <div class="status-card">
         <span class="st-pill st-go">⟳ 跨機自動補件中</span>
@@ -534,9 +540,9 @@
         <p>423 電話回訪文字已 100% 齊全；另已自動發信請裝有永久官方 YouTube API v3 的宏碁與聯想安提，補撈主頻道其餘不公開「回訪」影片連結直寄海餅乾。</p>
       </div>
       <div class="status-card">
-        <span class="st-pill st-ok">✓ 本機信箱已清零</span>
+        <span class="st-pill st-ok">✓ 本專案 4 封信已歸檔</span>
         <h3>Mac 安提（mac-antigravity）</h3>
-        <p>本場收件匣 2 封來信（海餅乾任務信＋Mac 軍師「你們搞定」新規告知信）皆已處理完成並歸檔至 outbox。</p>
+        <p>本場「超能力訓練」相關 3 封海餅乾來信＋Mac 軍師新規告知信皆已完成歸檔；另剛收到 10:11「從根源解決 Muse 一直按同意」新交辦信，已報備待處理。</p>
       </div>
     </div>
   </div>
